@@ -52,3 +52,11 @@ A aplicação usa `http://localhost:5173`. O arquivo `vite.config.js` encaminha 
 `src/main.jsx` monta a aplicação React e `src/App.jsx` contém a página inicial. O front-end é um projeto independente da solução .NET.
 
 Para verificar o build de produção, execute `npm run build` em `retrogames.web`. O resultado fica em `dist/`, ignorado pelo Git.
+
+## Listas de gêneros e condições
+
+`GET /api/Genero` devolve `id` e `nome`; `GET /api/CondicaoJogo` devolve `id` e `descricao`. Ambas são listas somente de leitura, dentro de `data`, com `responseCode: 0` e `errorMessage: null`.
+
+As rotas derivam dos nomes `GeneroController` e `CondicaoJogoController` por `api/[controller]`, conforme a tabela da Etapa 4. Esta etapa pede `/api/CondicaoJogo`, enquanto a seção 5.2 do PDF usava `/api/TabelaTipo/condicoes-jogo`.
+
+Os controllers chamam `IGeneroService` e `ICondicaoJogoService`; os services consultam o `IRepositorySet`. A conversão para os ApiModels fica nos mappers, com `ParaResponse()`. No Swagger em `/swagger`, use **Try it out → Execute** nas duas operações GET para conferir o envelope.

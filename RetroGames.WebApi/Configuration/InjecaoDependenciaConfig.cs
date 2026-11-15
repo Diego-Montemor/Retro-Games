@@ -22,6 +22,8 @@ public static class InjecaoDependenciaConfig
     {
         servicos.AddScoped<IPlataformaService, PlataformaService>();
         servicos.AddScoped<IJogoService, JogoService>();
+        servicos.AddScoped<IGeneroService, GeneroService>();
+        servicos.AddScoped<ICondicaoJogoService, CondicaoJogoService>();
         return servicos;
     }
 }

@@ -24,6 +24,7 @@ public class InjecaoDependenciaConfigTests
             typeof(IPlataformaRepository), typeof(IJogoRepository), typeof(IJogoGeneroRepository),
             typeof(IGeneroRepository), typeof(ICondicaoJogoRepository), typeof(IRepositorySet),
             typeof(IPlataformaService), typeof(IJogoService),
+            typeof(IGeneroService), typeof(ICondicaoJogoService),
         };
 
         foreach (var tipo in tiposEscopados)
