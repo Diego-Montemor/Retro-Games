@@ -27,7 +27,7 @@ A API usa `http://localhost:5080`. Em desenvolvimento, o Swagger fica em `/swagg
 
 Antes de iniciar, forneça `ConnectionStrings:Default` pela configuração do ASP.NET (por exemplo, a variável de ambiente `ConnectionStrings__Default`). A API recusa a inicialização se esse valor estiver ausente. O `.env` local continua ignorado pelo Git, mas seu carregamento automático ainda não foi ligado, pois a escolha entre `.env` e `user-secrets` está pendente.
 
-As consultas disponíveis são `GET /api/Plataforma` e `GET /api/Plataforma/{id}`. Ambas devolvem `responseCode: 0`, `errorMessage: null` e o ApiModel em `data`. Por enquanto, um id inexistente propaga a exceção do Service e retorna HTTP 500; o tratamento global será feito na Etapa 3.
+As consultas disponíveis são `GET /api/Plataforma` e `GET /api/Plataforma/{id}`. Ambas devolvem `responseCode: 0`, `errorMessage: null` e o ApiModel em `data`. O `GlobalExceptionHandler`, registrado no início do pipeline, converte os erros de negócio usando o catálogo do PDF: um id de plataforma inexistente retorna HTTP 404, `responseCode: 7` e a mensagem "Plataforma não encontrada.". Falhas inesperadas retornam HTTP 500, `responseCode: 1` e uma mensagem genérica; a exceção completa fica no log da API. Os envelopes de erro não incluem `data`.
 
 As bibliotecas e o projeto de testes começam vazios. Entidades, regras e testes serão acrescentados nas etapas seguintes.
 

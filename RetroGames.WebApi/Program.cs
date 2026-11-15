@@ -1,4 +1,5 @@
 using RetroGames.WebApi.Configuration;
+using RetroGames.WebApi.Middlewares;
 
 var construtor = WebApplication.CreateBuilder(args);
 
@@ -13,8 +14,12 @@ construtor.Services.AddRepositorios(stringConexao);
 construtor.Services.AddServicosDeNegocio();
 construtor.Services.AddControllers();
 construtor.Services.AddOpenApi();
+construtor.Services.AddExceptionHandler<GlobalExceptionHandler>();
+construtor.Services.AddProblemDetails();
 
 var aplicacao = construtor.Build();
+
+aplicacao.UseExceptionHandler();
 
 if (aplicacao.Environment.IsDevelopment())
 {
