@@ -23,7 +23,11 @@ dotnet test RetroGames.sln
 dotnet run --project RetroGames.WebApi
 ```
 
-A API usa `http://localhost:5080`. Controllers estão habilitados, mas ainda não há endpoints de negócio. O documento OpenAPI fica em `/openapi/v1.json` somente em desenvolvimento.
+A API usa `http://localhost:5080`. Em desenvolvimento, o Swagger fica em `/swagger` e o documento OpenAPI em `/openapi/v1.json`.
+
+Antes de iniciar, forneça `ConnectionStrings:Default` pela configuração do ASP.NET (por exemplo, a variável de ambiente `ConnectionStrings__Default`). A API recusa a inicialização se esse valor estiver ausente. O `.env` local continua ignorado pelo Git, mas seu carregamento automático ainda não foi ligado, pois a escolha entre `.env` e `user-secrets` está pendente.
+
+As consultas disponíveis são `GET /api/Plataforma` e `GET /api/Plataforma/{id}`. Ambas devolvem `responseCode: 0`, `errorMessage: null` e o ApiModel em `data`. Por enquanto, um id inexistente propaga a exceção do Service e retorna HTTP 500; o tratamento global será feito na Etapa 3.
 
 As bibliotecas e o projeto de testes começam vazios. Entidades, regras e testes serão acrescentados nas etapas seguintes.
 
