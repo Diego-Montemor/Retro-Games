@@ -60,3 +60,20 @@ Para verificar o build de produção, execute `npm run build` em `retrogames.web
 As rotas derivam dos nomes `GeneroController` e `CondicaoJogoController` por `api/[controller]`, conforme a tabela da Etapa 4. Esta etapa pede `/api/CondicaoJogo`, enquanto a seção 5.2 do PDF usava `/api/TabelaTipo/condicoes-jogo`.
 
 Os controllers chamam `IGeneroService` e `ICondicaoJogoService`; os services consultam o `IRepositorySet`. A conversão para os ApiModels fica nos mappers, com `ParaResponse()`. No Swagger em `/swagger`, use **Try it out → Execute** nas duas operações GET para conferir o envelope.
+
+## Catálogo de jogos
+
+`GET /api/Jogo` recebe `busca`, `idPlataforma`, `idGenero`, `pagina` (padrão 1) e `tamanhoPagina` (padrão 12) pela query string. A propriedade `data` do envelope contém `itens`, `pagina`, `tamanhoPagina`, `totalItens` e `totalPaginas`. A listagem mantém apenas os jogos ativos, sem expor o parâmetro `incluirInativos` nesta aula.
+
+Exemplos para executar no Swagger:
+
+- `/api/Jogo`
+- `/api/Jogo?busca=zelda`
+- `/api/Jogo?idPlataforma=2`
+- `/api/Jogo?idGenero=3`
+- `/api/Jogo?busca=zelda&idPlataforma=2&idGenero=3`
+- `/api/Jogo?pagina=2&tamanhoPagina=5`
+
+A listagem inclui os nomes da plataforma, da condição e dos gêneros. `GET /api/Jogo/{id}` acrescenta a descrição do jogo, `idPlataforma`, `idCondicaoJogo` e os gêneros como objetos com `id` e `nome`. Um id inexistente responde HTTP 404 com `responseCode: 10`, seguindo o PDF adotado para o catálogo de erros.
+
+O mapper adapta os filtros aos parâmetros existentes de `IJogoService`, converte os ServiceModels nos ApiModels e mantém o controller sem SQL ou tratamento de exceções. A paginação e a contagem continuam no Repository; o filtro por gênero continua no Service.

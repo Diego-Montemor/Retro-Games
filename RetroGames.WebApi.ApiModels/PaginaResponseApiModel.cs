@@ -1,0 +1,12 @@
+namespace RetroGames.WebApi.ApiModels;
+
+public class PaginaResponseApiModel<T>
+{
+    public List<T> Itens { get; set; } = new();
+    public int Pagina { get; set; }
+    public int TamanhoPagina { get; set; }
+    public int TotalItens { get; set; }
+    public int TotalPaginas => TamanhoPagina > 0
+        ? (int)Math.Ceiling((double)TotalItens / TamanhoPagina)
+        : 0;
+}
